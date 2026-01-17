@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* SECTION */
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* BUTTON */
+button {
+  padding: 14px 32px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  margin-top: 25px;
+}
+
+/* HEART BACKGROUND */
+.hearts span {
+  position: fixed;
+  bottom: -20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* TEXT */
+.name {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+#typingText {
+  font-size: 18px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* VIDEO */
+video {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<div class="hearts"></div>
+
+<!-- MUSIC -->
+<audio id="music" src="music.mp3" loop></audio>
+
+<!-- PAGE 1 -->
+<section id="page1">
+  <div>
+    <h1>💖 My Love 💖</h1>
+    <div class="name">
+      Meri Jaan, Rooh-e-Sukoon 💕<br>Alfiya Jii
+    </div>
+    <button onclick="startLove()">Tap with Love 💞</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <div>
+    <h2>❤️ From My Heart ❤️</h2>
+    <p id="typingText"></p>
+    <button onclick="goVideo()">Next 💝</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div>
+    <h2>🎥 Just for You</h2>
+
+    <video id="loveVideo" controls>
+      <source src="love.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+
+    <br>
+    <button onclick="playVideo()">Play with Sound 🔊</button>
+  </div>
+</section>
+
+<script>
+/* LOVE TEXT */
+const text = `Meri jaan, rooh-e-sukoon Alfiya jii 💖
+
+Tum sirf meri mohabbat nahi,
+tum meri dua ho,
+meri har khushi ki wajah ho.
+
+Jab tum saath hoti ho,
+toh zindagi khud muskurane lagti hai.
+
+Main har janam,
+har haal mein,
+sirf tumhara rehna chahta ho ❤️`;
+
+let i = 0;
+
+/* START LOVE */
+function startLove() {
+  document.getElementById("music").play();
+  document.getElementById("page2").scrollIntoView({behavior:"smooth"});
+  typeText();
+}
+
+/* TYPING EFFECT */
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("typingText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, 55);
+  }
+}
+
+/* GO TO VIDEO */
+function goVideo() {
+  document.getElementById("page3").scrollIntoView({behavior:"smooth"});
+}
+
+/* PLAY VIDEO WITH SOUND (FIXED) */
+function playVideo() {
+  const video = document.getElementById("loveVideo");
+  const music = document.getElementById("music");
+
+  music.pause();       // music band
+  video.muted = false; // unmute
+  video.volume = 1;    // full sound
+  video.play();
+}
+
+/* HEART GENERATOR */
+const heartBox = document.querySelector(".hearts");
+setInterval(() => {
+  const heart = document.createElement("span");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 12 + "px";
+  heartBox.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
